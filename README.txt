@@ -1,0 +1,1 @@
+MELIS Android prototype. Build in Android Studio with JDK 17 and Android SDK 35. Widget opens separate translucent voice activity, bypassing main screen. Requires launcher widget support and speech recognizer. No AI API, no memory, no background listening. APK not built or tested. Gradle wrapper not bundled.
