@@ -16,11 +16,33 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Organize Android project
+        run: |
+          mkdir -p app/src/main/java/com/melis/app
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/xml
+
+          mv AndroidManifest.xml app/src/main/
+          mv *.java app/src/main/java/com/melis/app/
+          mv widget.xml app/src/main/res/layout/
+          mv widget_info.xml app/src/main/res/xml/
+
+          echo "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }" > settings.gradle
+          echo "dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }" >> settings.gradle
+          echo "rootProject.name='MELIS'" >> settings.gradle
+          echo "include ':app'" >> settings.gradle
+
+          echo "plugins { id 'com.android.application' version '8.7.3' apply false }" > build.gradle
+
+          echo "plugins { id 'com.android.application' }" > app/build.gradle
+          echo "android { namespace 'com.melis.app'; compileSdk 35; defaultConfig { applicationId 'com.melis.app'; minSdk 26; targetSdk 35 } }" >> app/build.gradle
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - run: gradle :app:assembleDebug
+      - name: Build APK
+        run: gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
