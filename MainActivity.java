@@ -748,38 +748,97 @@ public class MainActivity extends Activity {
             "Cosmic • Multimodal",null);
 
         settingRow(s,"◎","AI connection",
-            "Not configured",null);
-
-        space(s,24);
-
-        TextView footer=text(
-            "Intelligence in motion.",12,accent);
-
-        footer.setGravity(Gravity.CENTER);
-        s.addView(footer);
-
-        scroll.addView(s);
-
-        content.addView(scroll,
-            new LinearLayout.LayoutParams(-1,0,1));
-    }
-
-    void info(){
-
-        space(content,25);
-
-        content.addView(text(page,30,white));
-        space(content,15);
-
-        if(page.equals("Memory")){
-
-            content.addView(text(
-                "Shared AI memory is not connected yet.",
-                16,muted));
-
-        }else if(page.equals("History")){
-
             if(history.isEmpty()){
 
-                content.addView(text(
+    content.addView(text(
+        "No messages yet.",16,muted));
+
+}else{
+
+    for(String message:history){
+
+        TextView item=action(message);
+        content.addView(item);
+        space(content,8);
+    }
+}
+}
+}
+
+@Override protected void onDestroy(){
+
+    if(recorder!=null){
+        try{
+            recorder.stop();
+        }catch(Exception ignored){}
+
+        recorder.release();
+    }
+
+    if(player!=null){
+        player.release();
+    }
+
+    super.onDestroy();
+}
+
+class Planet extends View{
+
+    Paint p=new Paint(3);
+    float time=0;
+
+    Planet(){
+        super(MainActivity.this);
+        setLayerType(View.LAYER_TYPE_SOFTWARE,null);
+    }
+
+    protected void onDraw(Canvas c){
+
+        super.onDraw(c);
+
+        float w=getWidth(),h=getHeight();
+
+        if(w==0||h==0)return;
+
+        time+=0.016f;
+
+        float x=w/2;
+        float y=h/2+(float)Math.sin(time)*d(4);
+        float r=Math.min(w*.17f,h*.26f);
+
+        p.setColor(Color.rgb(112,60,220));
+        p.setShadowLayer(r,0,0,Color.rgb(110,45,245));
+        c.drawCircle(x,y,r,p);
+        p.clearShadowLayer();
+
+        p.setShader(new RadialGradient(
+            x-r*.35f,y-r*.4f,r*1.6f,
+            new int[]{
+                Color.rgb(225,200,255),
+                Color.rgb(137,85,245),
+                Color.rgb(58,38,140),
+                Color.rgb(17,14,48)
+            },null,Shader.TileMode.CLAMP));
+
+        c.drawCircle(x,y,r,p);
+        p.setShader(null);
+
+        c.save();
+        c.rotate(-17,x,y);
+
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(2);
+        p.setColor(Color.rgb(180,140,255));
+
+        c.drawOval(
+            x-r*1.7f,y-r*.45f,
+            x+r*1.7f,y+r*.45f,p);
+
+        c.restore();
+
+        p.setStyle(Paint.Style.FILL);
+        postInvalidateDelayed(33);
+    }
+}
+}
               
