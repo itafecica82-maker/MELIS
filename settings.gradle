@@ -9,12 +9,11 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-
     repositories {
         google()
         mavenCentral()
     }
 }
 
-rootProject.name = "Melis"
+rootProject.name = "MELIS"
 include(":app")
